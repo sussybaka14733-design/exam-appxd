@@ -1,0 +1,6 @@
+{
+  "name": "KNU Exam Prep Board",
+  "description": "An interactive, daily check-in board and progress tracker for the 19-day B.Sc Computer Science Semester 2 Data Structures & Maths exam preparation plan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

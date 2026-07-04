@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and overarching state",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique identifier of the user"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user account was created"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "DayProgress": {
+      "title": "Daily Progress",
+      "description": "Study and practice checklist progress for a specific day",
+      "type": "object",
+      "properties": {
+        "dayNum": {
+          "type": "number",
+          "description": "The plan day number (1 to 19)"
+        },
+        "attendanceChecked": {
+          "type": "boolean",
+          "description": "Whether the user completed a daily check-in / login check"
+        },
+        "dataStructuresStudyDone": {
+          "type": "array",
+          "description": "Indices of completed study topics for Data Structures"
+        },
+        "dataStructuresPracticeDone": {
+          "type": "boolean",
+          "description": "Whether the Data Structures practice task is completed"
+        },
+        "mathsStudyDone": {
+          "type": "array",
+          "description": "Indices of completed study topics for Maths"
+        },
+        "mathsPracticeDone": {
+          "type": "boolean",
+          "description": "Whether the Maths practice task is completed"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional user notes or cheat sheet draft for the day"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of the last progress update"
+        }
+      },
+      "required": ["dayNum", "attendanceChecked", "dataStructuresStudyDone", "dataStructuresPracticeDone", "mathsStudyDone", "mathsPracticeDone", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Primary user profile document containing configuration details"
+    },
+    "/users/{userId}/progress/{dayId}": {
+      "schema": "DayProgress",
+      "description": "Specific daily checklist state for the user's study plan"
+    }
+  }
+}
